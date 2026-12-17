@@ -1,36 +1,63 @@
-# Telegram Message Forwarding Bot
+# TELEGRAM / MESSAGE ROUTER
 
-## Overview
+<p align="center"><strong>FILTER MESSAGES. ROUTE UPDATES. KEEP GROUPS IN SYNC.</strong></p>
+<p align="center"><code>PYTHON</code> · <code>TELEGRAM BOT API</code> · <code>MESSAGE AUTOMATION</code></p>
 
-This Telegram bot is designed to monitor messages from multiple source groups and forward them to a single target group. The bot filters out unwanted content and ensures messages are forwarded according to specified patterns.
+A Telegram automation bot designed to monitor multiple source groups and forward selected messages to a target group. It supports configurable source groups, message filtering, and group-management commands.
 
-## Features
+## Capabilities
 
-- **Monitor Source Groups**: Add up to 5 source groups.
-- **Forward Messages**: Forward messages from source groups to one target group.
-- **Filter Messages**: Customize and filter messages before forwarding.
-- **Add/Remove Groups**: Manage source and target groups with specific commands.
+- Monitor up to five configured source groups (as described by the project).
+- Forward eligible messages to a target group.
+- Apply text/pattern filters to reduce unwanted forwards.
+- Add or remove source and target groups through bot commands.
 
-## Deployment
+## Run locally
 
-The bot is currently deployed on PythonAnywhere. To run the bot on your own server, follow these steps:
+**Prerequisites:** Python and a Telegram bot token created through [BotFather](https://t.me/BotFather).
 
-1. **Clone the Repository**
+```bash
+git clone https://github.com/01neelesh/Forward_Master_Bot.git
+cd Forward_Master_Bot
+python -m venv .venv
+```
 
-   ```bash
-   git clone https://github.com/yourusername/telegram-message-bot.git
-   cd telegram-message-bot
+Activate the environment:
 
-2. **Install Dependencies**
+```bash
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
 
-    ```bash
-    python -m venv venv
-    source venv/bin/activate  # For Windows use `venv\Scripts\activate`
-    pip install -r requirements.txt
+# macOS / Linux
+source .venv/bin/activate
+```
 
-3. **Configure the Bot**
+Install dependencies:
 
-    ```python
-    API_TOKEN = "YOUR_BOT_API_TOKEN_HERE"
-Replace the API_TOKEN with your own bot token from BotFather in the bot.py file.
+```bash
+pip install -r requirements.txt
+```
 
+## Configure secrets safely
+
+Never paste a real bot token into source code, commit it, or share it in screenshots.
+
+Use environment variables or a local `.env` file if the application configuration supports it. For example:
+
+```env
+TELEGRAM_BOT_TOKEN=replace_with_your_local_token
+```
+
+If the current code still defines `API_TOKEN` directly in `bot.py`, refactor it to read from the environment before deploying. Keep local secret files out of Git.
+
+## Before deployment
+
+- Add a clear configuration section for source and destination chat IDs.
+- Confirm the bot has the required permissions in each group.
+- Test filters with sample messages before enabling forwarding.
+- Add logging that avoids exposing bot tokens or private message contents.
+- Respect each group's rules and obtain permission before relaying messages.
+
+---
+
+A small automation project built around reducing repetitive message handling.
